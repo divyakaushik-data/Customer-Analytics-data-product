@@ -4,3 +4,4 @@ data/
 *.duckdb.wal
 .env
 .DS_Store
+sql/practice_*.sql
