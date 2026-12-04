@@ -22,11 +22,13 @@ Select order_id, product_id, count(*) as duplicate_count
 from raw.order_items
 group by order_id, product_id
 having count(*) > 1; -- 7088 duplicate values 
+
 -- Shape: 3. Order Payments
 Describe raw.order_payments;
 Select count (*) As order_payments_rows from raw.order_payments;
 Summarize raw.order_payments;
 -- no Null values identified in order_payments table, but let's check for duplicates
+
 Select order_id, payment_type, count(*) as duplicate_count
 from raw.order_payments
 group by order_id, payment_type
@@ -410,3 +412,4 @@ GROUP BY payment_type, payment_installments;
 SELECT count(*) AS products_total,
        count(*) FILTER (WHERE product_category_name IS NULL) AS no_category
 FROM raw.products;
+
