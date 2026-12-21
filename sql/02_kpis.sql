@@ -191,6 +191,24 @@ LEFT JOIN percentage_scores ON percentage_scores.order_id = month_wise_reviews.o
 GROUP BY month
 ORDER BY month;
 
+-- Sanity Check 
+WITH order_scores AS (
+    SELECT order_id, avg(review_score) AS order_score
+    FROM raw.order_reviews
+    GROUP BY order_id
+)
+SELECT count(*) AS delivered_orders,
+       count(order_score) AS reviewed_orders,
+       count(*) FILTER (WHERE order_score <= 2) AS low_review_orders,
+       round(100.0 * count(*) FILTER (WHERE order_score <= 2)
+             / count(order_score), 1) AS percent_low_review_orders
+FROM raw.orders
+LEFT JOIN order_scores ON raw.orders.order_id = order_scores.order_id
+WHERE order_status = 'delivered';
+
+
+
+
 -- Join all the KPI queries together to get a single table with all the KPIs per month
 -- Join K1 to K6 into one query, one row per month, six KPI columns, from January 2017 to August 2018.
 -- Check: No duplicate month rows. The orders column must still add up to the K7 total once you include the same months.

@@ -1,6 +1,7 @@
 -- 01_profiling.sql
 -- Purpose: audit the raw Olist tables before modelling.
 -- Run: duckdb -readonly data/olist.duckdb < sql/01_profiling.sql
+
 -- Objective 1: to understand the shape of the data, identify null values, and check for duplicates.
 -- Shape: 1. Orders
 Describe raw.orders;
