@@ -206,9 +206,6 @@ FROM raw.orders
 LEFT JOIN order_scores ON raw.orders.order_id = order_scores.order_id
 WHERE order_status = 'delivered';
 
-
-
-
 -- Join all the KPI queries together to get a single table with all the KPIs per month
 -- Join K1 to K6 into one query, one row per month, six KPI columns, from January 2017 to August 2018.
 -- Check: No duplicate month rows. The orders column must still add up to the K7 total once you include the same months.
@@ -291,7 +288,8 @@ GROUP BY order_ID
 SELECT CASE WHEN is_late THEN 'late' ELSE 'on_time' END AS delivery_flag,
        count(*) AS orders,
        count(order_score) AS reviewed_orders,
-       round(avg(order_score), 2) AS avg_review_score
+       round(avg(order_score), 2) AS avg_review_score,
+       round(100.0 * count(*) / sum(count(*)) OVER (), 1) AS pct_of_orders -- Window function
 FROM order_delivered
 LEFT JOIN order_scores ON order_delivered.order_id = order_scores.order_id
 GROUP BY delivery_flag
