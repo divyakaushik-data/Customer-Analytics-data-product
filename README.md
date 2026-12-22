@@ -14,7 +14,6 @@ _Added as the project grows._
 _Raw data, then dbt staging and marts, then notebooks and Tableau. Diagram coming in month 2._
 
 ## How to reproduce
-## How to reproduce
 
 1. Clone the repo and create the environment (Python 3.12 and [uv](https://docs.astral.sh/uv/)):
 
